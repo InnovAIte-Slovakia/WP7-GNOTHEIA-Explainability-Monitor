@@ -1,0 +1,53 @@
+# SHAP Matrix Analysis Configuration
+# This file controls sampling strategy and API settings for SHAP analysis
+#
+# Sampling Strategy:
+#   docs ≤ 5              → EXACT: use all 2^N coalitions
+#   docs 6-10            → ADAPTIVE: calculate combinations by formula (2 * docs * docs)
+#   docs > 10            → MONTE_CARLO: use max combinations (1,000)
+#
+# Example:
+#   5 docs  → 2^5 = 32 (exact)
+#   6 docs  → 2 * 6 * 6 = 72 combinations
+#   7 docs  → 2 * 7 * 7 = 98 combinations
+#   8 docs  → 2 * 8 * 8 = 128 combinations
+#   9 docs  → 2 * 9 * 9 = 162 combinations
+#   10 docs → 2 * 10 * 10 = 200 combinations
+#   11 docs → 1,000 (Monte-Carlo max)
+#   100 docs → 1,000 (Monte-Carlo max)
+
+# ============================================================================
+# SAMPLING CONFIGURATION
+# ============================================================================
+
+# Monte-Carlo threshold (use Monte-Carlo when docs > this value)
+monte_carlo_threshold: 5    # Default: 5
+
+# Monte-Carlo settings (used when docs > monte_carlo_threshold)
+monte_carlo_combinations: 1000   # Max combinations for Monte-Carlo
+monte_carlo_rounds: 2             # Number of rounds to average SHAP values
+
+# Minimum samples for sampled strategies (ADAPTIVE/MONTE-CARLO)
+min_samples_per_rule: 64
+
+# ============================================================================
+# WORKER AND API SETTINGS
+# ============================================================================
+
+# Parallel processing
+max_workers: 8              # Number of parallel API calls
+
+# API request settings
+request_delay: 0            # Seconds between API calls (throttling)
+max_retries: 5              # Maximum number of retries on API failure
+initial_retry_delay: 5.0    # Initial delay for exponential backoff (seconds)
+
+# Timeout settings
+api_timeout_read: 900.0     # Read timeout in seconds (15 minutes)
+api_timeout_connect: 900.0  # Connection timeout in seconds (15 minutes)
+
+# LLM reproducibility
+llm_seed: 42                # Fixed seed for reproducible LLM responses
+
+# Output settings
+save_documents_generate_html: false   # Save documents and generate HTML report

@@ -1,0 +1,26 @@
+shap
+numpy
+openai
+python-dotenv>=1.0.0
+tqdm
+pyyaml
+
+# Optional SSL helper for corporate/internal CA trust:
+# pip install pip-system-certs
+
+# Observability (Telemetry)
+opentelemetry-api>=1.25.0
+opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-http
+prometheus-client
+requests
+structlog
+
+# FastAPI and Web Framework
+fastapi
+uvicorn
+python-multipart
+
+# Database
+sqlalchemy
+psycopg2-binary

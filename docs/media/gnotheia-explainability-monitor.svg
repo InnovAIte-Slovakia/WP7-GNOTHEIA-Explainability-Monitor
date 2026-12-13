@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800" role="img" aria-labelledby="title desc">
+  <title id="title">Entity-Relationship Data-Flow: Explainability Monitor — High-Level View</title>
+  <desc id="desc">Entity-relationship data-flow diagram of the Explainability Monitor system, showing business entities, engine services, and output artefacts across three tiers.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#000000"/>
+    </marker>
+    <style>
+      .title    { font-family: Calibri, Arial, Helvetica, sans-serif; font-size: 26px; font-weight: 700; fill: #000000; }
+      .subtitle { font-family: Calibri, Arial, Helvetica, sans-serif; font-size: 14px; fill: #555555; }
+      .section  { font-family: Calibri, Arial, Helvetica, sans-serif; font-size: 13px; font-weight: 700; fill: #0f3460; }
+      .part     { fill: #dae8fc; stroke: #6c8ebf; stroke-width: 2; }
+      .det      { fill: #d5e8d4; stroke: #82b366; stroke-width: 2; }
+      .ai       { fill: #fff2cc; stroke: #d6b656; stroke-width: 2; }
+      .journal  { fill: #f8cecc; stroke: #b85450; stroke-width: 2; }
+      .poly     { fill: #e1d5e7; stroke: #9673a6; stroke-width: 2; }
+      .repo     { fill: #f5f5f5; stroke: #666666; stroke-width: 1.5; }
+      .label    { font-family: Calibri, Arial, Helvetica, sans-serif; font-size: 13px; font-weight: 700; fill: #000000; }
+      .small    { font-family: Calibri, Arial, Helvetica, sans-serif; font-size: 11px; fill: #222222; }
+      .tiny     { font-family: Calibri, Arial, Helvetica, sans-serif; font-size: 11px; fill: #444444; }
+      .arrow    { stroke: #000000; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .dash     { stroke: #000000; stroke-width: 1.6; fill: none; stroke-dasharray: 5 5; marker-end: url(#arrow); }
+      .dashLegend { stroke: #000000; stroke-width: 1.6; fill: none; stroke-dasharray: 5 5; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="800" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="700" y="44" text-anchor="middle" class="title">Entity-Relationship Data-Flow: EXPLAINABILITY MONITOR</text>
+  <text x="700" y="66" text-anchor="middle" class="subtitle">Business entities, analysis engine, and output artefacts</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- TIER 1: BUSINESS ENTITIES                                      -->
+  <!-- Boxes w=210, gap=100: x = 30, 340, 650, 960                   -->
+  <!-- mid y = 115 + 44 = 159                                         -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+
+  <text x="30" y="90" class="section">Tier 1 — Business Entities</text>
+
+  <!-- CLAIM  x=30..240 -->
+  <g transform="translate(30,115)">
+    <rect width="210" height="88" class="part"/>
+    <text x="105" y="22" text-anchor="middle" class="label">CLAIM</text>
+    <text x="105" y="42" text-anchor="middle" class="small">claimId, lossEvent, dates</text>
+    <text x="105" y="56" text-anchor="middle" class="small">claimant, coverage summary</text>
+  </g>
+
+  <!-- POLICY  x=340..550 -->
+  <g transform="translate(340,115)">
+    <rect width="210" height="88" class="part"/>
+    <text x="105" y="22" text-anchor="middle" class="label">POLICY</text>
+    <text x="105" y="42" text-anchor="middle" class="small">policyId, product, status</text>
+    <text x="105" y="56" text-anchor="middle" class="small">coveragePeriod, limits</text>
+  </g>
+
+  <!-- CONTEXT DOCUMENTS  x=650..860 -->
+  <g transform="translate(650,115)">
+    <rect width="210" height="88" class="part"/>
+    <text x="105" y="22" text-anchor="middle" class="label">CONTEXT DOCUMENTS</text>
+    <text x="105" y="42" text-anchor="middle" class="small">DOC_001 … DOC_N</text>
+    <text x="105" y="56" text-anchor="middle" class="small">type, channel, timestamps, content</text>
+  </g>
+
+  <!-- COMPLIANCE RULES  x=960..1170 -->
+  <g transform="translate(960,115)">
+    <rect width="210" height="88" class="part"/>
+    <text x="105" y="22" text-anchor="middle" class="label">COMPLIANCE RULES</text>
+    <text x="105" y="42" text-anchor="middle" class="small">ruleId, rule text</text>
+    <text x="105" y="56" text-anchor="middle" class="small">status (PASSED / FAILED)</text>
+  </g>
+
+  <!-- Tier 1 arrows at mid y=159, labels above at y=143 -->
+  <!-- gap1: 240→340, mid=290 -->
+  <line x1="240" y1="159" x2="340" y2="159" class="arrow"/>
+  <text x="290" y="143" text-anchor="middle" class="tiny">insured by</text>
+  <!-- gap2: 550→650, mid=600 -->
+  <line x1="550" y1="159" x2="650" y2="159" class="arrow"/>
+  <text x="600" y="143" text-anchor="middle" class="tiny">has documents</text>
+  <!-- gap3: 860→960, mid=910 -->
+  <line x1="860" y1="159" x2="960" y2="159" class="arrow"/>
+  <text x="910" y="143" text-anchor="middle" class="tiny">evaluated by</text>
+
+  <!-- Polycontext note -->
+  <text x="30" y="222" class="small">Polycontext JSON groups CLAIM + POLICY + CONTEXT DOCUMENTS + RULES into a single input record.</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- TIER 2: ENGINE &amp; SERVICES                                   -->
+  <!-- CONFIG w=210 x=30, ENGINE w=260 x=340, LLM w=210 x=670,       -->
+  <!-- TELEMETRY w=210 x=970   gap ~100px                             -->
+  <!-- mid y = 260 + 44 = 304                                         -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+
+  <text x="30" y="248" class="section">Tier 2 — Explainability Engine &amp; External Services</text>
+
+  <!-- CONFIGURATION  x=30..240 -->
+  <g transform="translate(30,260)">
+    <rect width="210" height="88" class="det"/>
+    <text x="105" y="22" text-anchor="middle" class="label">CONFIGURATION</text>
+    <text x="105" y="42" text-anchor="middle" class="small">shap_config.yaml</text>
+    <text x="105" y="56" text-anchor="middle" class="small">.env (API keys, endpoints)</text>
+  </g>
+
+  <!-- EXPLAINABILITY ENGINE  x=340..600 -->
+  <g transform="translate(340,260)">
+    <rect width="260" height="100" class="poly"/>
+    <text x="130" y="22" text-anchor="middle" class="label">EXPLAINABILITY ENGINE</text>
+    <text x="130" y="42" text-anchor="middle" class="small">run_shap_batch.py</text>
+    <text x="130" y="56" text-anchor="middle" class="small">shap_matrix_analysis.py</text>
+    <text x="130" y="70" text-anchor="middle" class="small">strategy: EXACT / ADAPTIVE / MONTE-CARLO</text>
+  </g>
+
+  <!-- LLM SERVICE  x=700..910 -->
+  <g transform="translate(700,260)">
+    <rect width="210" height="88" class="ai"/>
+    <text x="105" y="22" text-anchor="middle" class="label">LLM SERVICE</text>
+    <text x="105" y="42" text-anchor="middle" class="small">Mistral / OpenAI-compatible API</text>
+    <text x="105" y="56" text-anchor="middle" class="small">/chat/completions, temperature=0</text>
+  </g>
+
+  <!-- TELEMETRY &amp; METRICS  x=1010..1220 -->
+  <g transform="translate(1010,260)">
+    <rect width="210" height="88" class="journal"/>
+    <text x="105" y="22" text-anchor="middle" class="label">TELEMETRY &amp; METRICS</text>
+    <text x="105" y="42" text-anchor="middle" class="small">shap_telemetry.py</text>
+    <text x="105" y="56" text-anchor="middle" class="small">Prometheus counters, traces</text>
+  </g>
+
+  <!-- Tier 2 arrows at mid y=304, labels above at y=288 -->
+  <!-- gap1: 240→340, mid=290 -->
+  <line x1="240" y1="304" x2="340" y2="304" class="arrow"/>
+  <text x="290" y="288" text-anchor="middle" class="tiny">configures</text>
+  <!-- gap2: 600→700, mid=650 -->
+  <line x1="600" y1="304" x2="700" y2="304" class="arrow"/>
+  <text x="650" y="288" text-anchor="middle" class="tiny">calls API</text>
+  <!-- gap3: 910→1010, mid=960 -->
+  <line x1="910" y1="304" x2="1010" y2="304" class="arrow"/>
+  <text x="960" y="288" text-anchor="middle" class="tiny">emits metrics</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- TIER 3: OUTPUTS &amp; ARTIFACTS                                 -->
+  <!-- Boxes w=210/230, gap ~100: x = 30, 340, 650, 960              -->
+  <!-- mid y = 437 + 45 = 482                                         -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+
+  <text x="30" y="425" class="section">Tier 3 — Outputs &amp; Persistent Artifacts</text>
+
+  <!-- SHAP VALUES  x=30..270 -->
+  <g transform="translate(30,437)">
+    <rect width="240" height="90" class="repo"/>
+    <text x="120" y="22" text-anchor="middle" class="label">SHAP VALUES (JSON)</text>
+    <text x="120" y="42" text-anchor="middle" class="small">shap_values_*.json</text>
+    <text x="120" y="56" text-anchor="middle" class="small">per-rule document attribution</text>
+    <text x="120" y="69" text-anchor="middle" class="small">SHAP coalition values</text>
+  </g>
+
+  <!-- HTML REPORTS  x=370..600 -->
+  <g transform="translate(370,437)">
+    <rect width="230" height="90" class="repo"/>
+    <text x="115" y="22" text-anchor="middle" class="label">HTML REPORTS</text>
+    <text x="115" y="42" text-anchor="middle" class="small">shap_matrix_*.html</text>
+    <text x="115" y="56" text-anchor="middle" class="small">per-rule visualisation of SHAP values</text>
+  </g>
+
+  <!-- COALITIONS &amp; SHAP VALUES  x=700..930 -->
+  <g transform="translate(700,437)">
+    <rect width="230" height="90" class="repo"/>
+    <text x="115" y="22" text-anchor="middle" class="label">COALITIONS &amp; SHAP VALUES</text>
+    <text x="115" y="42" text-anchor="middle" class="small">shap_coalitions_*.json</text>
+    <text x="115" y="56" text-anchor="middle" class="small">shap_values_*.json</text>
+  </g>
+
+  <!-- DOCUMENT PAGES  x=1030..1240 -->
+  <g transform="translate(1030,437)">
+    <rect width="210" height="90" class="repo"/>
+    <text x="105" y="22" text-anchor="middle" class="label">DOCUMENT PAGES</text>
+    <text x="105" y="42" text-anchor="middle" class="small">output/documents/doc_*.html</text>
+    <text x="105" y="56" text-anchor="middle" class="small">per-document HTML page</text>
+  </g>
+
+  <!-- Engine → SHAP values vertical arrow, mid-x of ENGINE = 340+130=470 -->
+  <path d="M 470 360 L 470 437" class="arrow"/>
+
+
+  <!-- Tier 3 horizontal arrows at mid y=482, labels above at y=462 -->
+  <!-- gap1: 270→370, mid=320 -->
+  <line x1="270" y1="482" x2="370" y2="482" class="arrow"/>
+  <text x="320" y="462" text-anchor="middle" class="tiny">renders</text>
+  <!-- gap2: 600→700, mid=650 -->
+  <line x1="600" y1="482" x2="700" y2="482" class="arrow"/>
+  <text x="650" y="462" text-anchor="middle" class="tiny">exports JSON</text>
+  <!-- gap3: 930→1030, mid=980 -->
+  <line x1="930" y1="482" x2="1030" y2="482" class="arrow"/>
+  <text x="980" y="462" text-anchor="middle" class="tiny">generates pages</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- END-TO-END DATA FLOW NARRATIVE                                 -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+
+  <!-- Engine data-flow note -->
+  <text x="30" y="543" class="small">The Explainability Engine reads polycontext input, selects a sampling strategy, calls the LLM service for coalition scores,</text>
+  <text x="30" y="557" class="small">and records runtime metrics such as total API calls, duration, and coverage via shap_telemetry.</text>
+
+  <text x="30" y="575" class="section">End-to-End Data Flow (High-Level)</text>
+  <text x="30" y="591" class="small">1. Polycontext input (claim + policy + documents + rules) is loaded from JSON / JSONL.</text>
+  <text x="30" y="605" class="small">2. Configuration selects the sampling strategy and controls API behaviour.</text>
+  <text x="30" y="619" class="small">3. The Explainability Engine evaluates many document coalitions via the LLM service and computes SHAP values per rule.</text>
+  <text x="30" y="633" class="small">4. Results are exported as JSON (SHAP values and coalitions), visualised as HTML matrices, and traced via telemetry.</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- LEGEND                                                         -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+
+  <g transform="translate(30,720)">
+    <rect width="1340" height="52" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <text x="12" y="30" class="tiny">Legend:</text>
+    <rect x="72"  y="16" width="18" height="18" class="part"/>
+    <text x="96"  y="29" class="tiny">Business entity (input)</text>
+    <rect x="260" y="16" width="18" height="18" class="poly"/>
+    <text x="284" y="29" class="tiny">Explainability / POLYCONTEXT</text>
+    <rect x="490" y="16" width="18" height="18" class="det"/>
+    <text x="514" y="29" class="tiny">Deterministic / configuration</text>
+    <rect x="720" y="16" width="18" height="18" class="ai"/>
+    <text x="744" y="29" class="tiny">AI-assisted / external service</text>
+    <rect x="950" y="16" width="18" height="18" class="journal"/>
+    <text x="974" y="29" class="tiny">Telemetry / audit trail</text>
+    <rect x="1130" y="16" width="18" height="18" class="repo"/>
+    <text x="1154" y="29" class="tiny">Repository / output artefact</text>
+  </g>
+
+</svg>

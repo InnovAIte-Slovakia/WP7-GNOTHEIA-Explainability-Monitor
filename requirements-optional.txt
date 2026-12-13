@@ -1,0 +1,6 @@
+# Optional deployment helpers.
+# Install only where required:
+#   pip install -r requirements-optional.txt
+
+# Use the operating-system certificate store for corporate/internal CAs.
+pip-system-certs

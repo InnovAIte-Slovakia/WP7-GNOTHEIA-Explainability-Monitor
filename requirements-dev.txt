@@ -1,0 +1,4 @@
+# 
+# Test and CI dependencies (not required at runtime).
+pytest
+httpx2  # TestClient backend (httpx is deprecated for starlette.testclient)

@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated analysis outputs (not shipped)
+output/
+shap_results_batch/
+
+# Single-analysis output
+shap_results/
+
+# Logs
+*.log
+
+# Local SQLite fallback database
+explainability_monitor.db
